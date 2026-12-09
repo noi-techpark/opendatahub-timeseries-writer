@@ -143,21 +143,6 @@ public class JsonController {
 		return dataManager.pushRecords(stationType, null, dataMap);
 	}
 
-	/**
-	 * @deprecated
-	 */
-	@Deprecated
-	@PostMapping(value = "/patchStations")
-	@ResponseBody
-	public void patchStations(
-		HttpServletRequest request,
-		@RequestBody(required = true) List<StationDto> stations,
-		@RequestParam(value = "prn", required = false) String provenanceName,
-		@RequestParam(value = "prv", required = false) String provenanceVersion
-	) {
-		dataManager.patchStations(stations);
-	}
-
 	@PostMapping(value = "/syncStations")
 	@ResponseBody
 	public ResponseEntity<Object> syncStationsMissingTopology() {

@@ -130,39 +130,6 @@ public class Station {
 		setName(stationName);
 	}
 
-	/**
-	 * Takes informations from database fields and all meta data information from JSON field and
-	 * converts it to a serializable objects
-	 *
-	 * @param resultList station entities to convert to valid DTOs
-	 *
-	 * @return valid StationDto containing serializable informations of the station entity
-	 */
-	public static List<StationDto> convertToDto(List<Station> resultList) {
-		List<StationDto> stationList = new ArrayList<>();
-		for (Station s : resultList) {
-			StationDto dto = convertToDto(s);
-			stationList.add(dto);
-		}
-		return stationList;
-	}
-
-	private static StationDto convertToDto(Station s) {
-		Double x = null;
-		Double y = null;
-		if (s.getPointprojection() != null){
-			y = s.getPointprojection().getY();
-			x = s.getPointprojection().getX();
-		}
-		StationDto dto = new StationDto(s.getStationcode(),s.getName(),y,x);
-		dto.setCoordinateReferenceSystem(GEOM_CRS);
-		dto.setParentStation(s.getParent() == null ? null : s.getParent().getStationcode());
-		dto.setOrigin(s.getOrigin());
-		if (s.getMetaData() != null)
-			dto.setMetaData(s.getMetaData().getJson());
-		return dto;
-	}
-
 	public String getName() {
 		return name;
 	}
@@ -655,34 +622,6 @@ public class Station {
 				.setParameterIfNotEmpty("stationtype", stationType, " and stationtype = :stationtype");
 		List<Station> result = builder.buildResultList(Station.class);
 		return result == null ? new ArrayList<>() : result;
-	}
-
-	/**
-	 * Retrieves and serializes all child stations which have the station with stationId as identifier as their parent
-	 *
-	 * @param em entity manager
-	 * @param stationCode unique identifier of a station
-	 *
-	 * @return list of station DTOs
-	 */
-	public List<StationDto> findChildren(EntityManager em, String stationCode) {
-		List<Station> stations = em.createQuery("select station from Station station where station.parent.stationcode = :parentId", Station.class)
-								   .setParameter("parentId", stationCode)
-								   .getResultList();
-		return convertToDto(stations);
-	}
-
-	public static void patch(EntityManager em, StationDto dto) {
-		Station station = Station.findStationByIdentifier(em,dto.getId());
-		em.merge(station);
-	}
-
-	private static Station findStationByIdentifier(EntityManager em, String id) {
-		return QueryBuilder
-				.init(em)
-				.addSql("SELECT s FROM Station s WHERE s.stationcode = :stationcode")
-				.setParameter("stationcode", id)
-				.buildSingleResultOrNull(Station.class);
 	}
 
 	/**

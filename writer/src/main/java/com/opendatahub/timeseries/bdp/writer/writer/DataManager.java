@@ -187,24 +187,6 @@ public class DataManager {
 		}
 	}
 
-	/**
-	 * @param stationType type to filter for
-	 * @param origin to filter for
-	 * @return list of station DTOs converted from station entities
-	 * @throws JPAException
-	 */
-	public List<StationDto> getStations(String stationType, String origin) throws JPAException {
-		LOG.debug("DataManager: getStations: {}, {}", stationType, origin);
-		EntityManager entityManager = entityManagerFactory.createEntityManager();
-		try {
-			return Station.convertToDto(Station.findStations(entityManager, stationType, origin));
-		} catch (Exception e) {
-			throw JPAException.unnest(e);
-		} finally {
-			entityManager.close();
-		}
-	}
-
 	public Object getStationsNative(String stationType, String origin) throws JPAException {
 		LOG.debug("DataManager: getStationsNative: {}, {}", stationType, origin);
 		EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -259,30 +241,6 @@ public class DataManager {
 		try {
 			return DataType.findTypeNames(entityManager);
 		} catch (Exception e) {
-			throw JPAException.unnest(e);
-		} finally {
-			entityManager.close();
-		}
-	}
-
-	/**
-	 * @deprecated
-	 *
-	 * Does nothing right now
-	 * @param stations list of data transfer objects
-	 */
-	@Deprecated
-	public void patchStations(List<StationDto> stations) {
-		LOG.debug("DataManager: patchStations (deprecated)");
-		EntityManager entityManager = entityManagerFactory.createEntityManager();
-		try {
-			entityManager.getTransaction().begin();
-			for (StationDto dto:stations) {
-				Station.patch(entityManager, dto);
-			}
-			entityManager.getTransaction().commit();
-		} catch (Exception e) {
-			entityManager.getTransaction().rollback();
 			throw JPAException.unnest(e);
 		} finally {
 			entityManager.close();

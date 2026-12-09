@@ -10,7 +10,6 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -250,45 +249,6 @@ public class DataType {
 		result.addAll(findTypes(em, stationType, stationCode, MeasurementString.class));
 		result.addAll(findTypes(em, stationType, stationCode, MeasurementJSON.class));
 		return new ArrayList<>(new HashSet<>(result));
-	}
-
-	/**
-	 * Find data types and return them as a list of string arrays with 4 elements each:
-	 * <code> [ID, UNIT, DESCRIPTION, INTERVAL] </code>
-	 *
-	 * <p>
-	 * We use the new function {@link findTypes} internally, and convert the
-	 * {@link TypeDto} output into string arrays, because we do not want to duplicate
-	 * the finding-types query.  Finally, we need to create duplicate types for each
-	 * acquisition interval.
-	 * </p>
-	 *
-	 * @param em			The Entity Manager
-	 * @param stationType	Station type, i.e., {@code EnvironmentStation}
-	 * @param stationCode	Station ID, i.e., {@code BZ:01}
-	 * @return				List of string arrays with 4 elements each, see above <br />
-	 * 						or an empty string array, if nothing can be found
-	 */
-	public static List<String[]> findDataTypes(EntityManager em, String stationType, String stationCode) {
-		List<TypeDto> typeDtoList = findTypes(em, stationType, stationCode);
-		List<String[]> result = new ArrayList<>();
-		for (TypeDto item : typeDtoList) {
-			Iterator<Integer> acqIntIterator = item.getAcquisitionIntervals().iterator();
-			do {
-				String interval = "";
-				if (acqIntIterator.hasNext()) {
-					interval = acqIntIterator.next().toString();
-				}
-				String[] arr = {
-						item.getId(),
-						item.getUnit() == null ? "" : item.getUnit(),
-						item.getDesc().isEmpty() ? "" : item.getDesc().entrySet().iterator().next().getValue(),
-						interval
-					};
-				result.add(arr);
-			} while (acqIntIterator.hasNext());
-		}
-		return result;
 	}
 
 	/**

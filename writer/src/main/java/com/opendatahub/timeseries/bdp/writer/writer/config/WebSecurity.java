@@ -24,8 +24,6 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.session.NullAuthenticatedSessionStrategy;
-import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
 
 @Configuration
 @EnableWebSecurity
@@ -36,16 +34,6 @@ public class WebSecurity {
 
 	private static final Logger log = LoggerFactory.getLogger(
 			WebSecurity.class);
-
-	/**
-	 * Defines the session authentication strategy.
-	 * For bearer-only applications there is no session needed and therefor
-	 * we use the NullAuthenticatedSessionStrategy.
-	 */
-	@Bean
-	public SessionAuthenticationStrategy sessionAuthenticationStrategy() {
-		return new NullAuthenticatedSessionStrategy();
-	}
 
 	// For some reason, spring does not read the role claim from the jwt.
 	// Since we're basing our authorization on roles, we have to extend the spring
