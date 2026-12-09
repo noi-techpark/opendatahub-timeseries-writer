@@ -29,7 +29,6 @@ import com.opendatahub.timeseries.bdp.dto.dto.ProvenanceDto;
 import com.opendatahub.timeseries.bdp.dto.dto.RecordDtoImpl;
 import com.opendatahub.timeseries.bdp.dto.dto.StationDto;
 import com.opendatahub.timeseries.bdp.writer.dal.util.JPAException;
-import com.opendatahub.timeseries.bdp.writer.writer.authz.AuthorizeSyncStation;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -176,7 +175,6 @@ public class JsonController {
 		@RequestParam(value = "syncState", required = false, defaultValue = "true") Boolean syncState,
 		@RequestParam(value = "onlyActivation", required = false, defaultValue = "false") Boolean onlyActivation
 	) {
-		AuthorizeSyncStation.authorize(request, stationType, stationDtos, syncState, onlyActivation);
 		return dataManager.syncStations(
 			stationType,
 			stationDtos,

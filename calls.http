@@ -12,17 +12,6 @@ grant_type=client_credentials
 &client_secret=7bd46f8f-c296-416d-a13d-dc81e68d0830
 &scope=openid
 
-### Get access token for UMA tests
-# @name login
-#
-POST https://auth.opendatahub.testingmachine.eu/auth/realms/noi/protocol/openid-connect/token
-Content-Type: application/x-www-form-urlencoded
-
-grant_type=client_credentials
-&client_id=odh-mobility-dev-uma
-&client_secret=STFLg69cUgZS8nNgtUQIuZDMiPQBIipe
-&scope=openid
-
 ### Get access token for the writer (TEST DB)
 # @name login
 POST https://auth.opendatahub.testingmachine.eu/auth/realms/noi/protocol/openid-connect/token

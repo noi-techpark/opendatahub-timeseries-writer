@@ -73,18 +73,6 @@ SPDX-License-Identifier: CC0-1.0
 			<scope>test</scope>
 		</dependency>
 
-		<!-- Keycloak UMA To request Resource level authorization -->
-		<dependency>
-			<groupId>org.keycloak</groupId>
-			<artifactId>keycloak-core</artifactId>
-			<version>26.0.8</version>
-		</dependency>
-		<dependency>
-			<groupId>org.keycloak</groupId>
-			<artifactId>keycloak-authz-client</artifactId>
-			<version>26.0.13</version>
-		</dependency>
-
 		<!-- To create JSON schema descriptions out of classes -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.module</groupId>

@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.net.InetSocketAddress;
 import java.net.URI;
-import java.net.URLDecoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublishers;
@@ -43,7 +42,7 @@ import com.sun.net.httpserver.HttpServer;
 
 /**
  * End to end test of authentication (JWT validation) and authorization (ADMIN
- * role + Keycloak UMA) against an in-JVM fake Keycloak. Requests go through the
+ * role) against an in-JVM fake Keycloak. Requests go through the
  * real servlet container and security filter chain.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -52,7 +51,6 @@ public class SecurityITTest extends WriterSetupTest {
 
     private static final String REALM = "test";
     private static final String CLIENT_ID = "odh-mobility-writer-development";
-    private static final String UMA_URI = "bdp://station?origin=neogy&stationType=TestType&syncState=false&onlyActivation=false";
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private static final HttpServer keycloak;
@@ -83,10 +81,6 @@ public class SecurityITTest extends WriterSetupTest {
     static void keycloakProperties(DynamicPropertyRegistry r) {
         r.add("spring.security.oauth2.client.provider.keycloak.issuer-uri", () -> issuer);
         r.add("spring.security.oauth2.resourceserver.jwt.issuer-uri", () -> issuer);
-        r.add("authz.keycloak.authServerUrl", () -> issuer.substring(0, issuer.indexOf("/realms")));
-        r.add("authz.keycloak.realm", () -> REALM);
-        r.add("authz.keycloak.clientId", () -> CLIENT_ID);
-        r.add("authz.keycloak.clientSecret", () -> "secret");
         r.add("auth.client.id", () -> CLIENT_ID);
     }
 
@@ -143,41 +137,15 @@ public class SecurityITTest extends WriterSetupTest {
         assertEquals(200, get("/actuator/health", null));
     }
 
-    // ---- UMA authorization on syncStations ----
-
     @Test
-    public void adminCanSyncStations() throws Exception {
-        assertEquals(201, syncStations("admin", List.of("ROLE_ADMIN"), "neogy", false));
+    public void syncStationsRequiresAdmin() throws Exception {
+        assertEquals(201, syncStations("admin", List.of("ROLE_ADMIN")));
+        assertEquals(403, syncStations("bob", List.of()));
     }
 
-    @Test
-    public void umaUserCanSyncMatchingResource() throws Exception {
-        assertEquals(201, syncStations("uma-user", List.of(), "neogy", false));
-    }
-
-    @Test
-    public void umaUserCannotSyncOtherOrigin() throws Exception {
-        assertEquals(401, syncStations("uma-user", List.of(), "other", false));
-    }
-
-    @Test
-    public void umaUserCannotSyncWithStateOrDifferentFlags() throws Exception {
-        assertEquals(401, syncStations("uma-user", List.of(), "neogy", true));
-    }
-
-    @Test
-    public void userWithoutAnyUmaPermissionIsForbidden() throws Exception {
-        assertEquals(403, syncStations("nobody", List.of(), "neogy", false));
-    }
-
-    @Test
-    public void umaUserCannotAccessOtherEndpoints() throws Exception {
-        assertEquals(403, get("/json/stations", token(signingKey, issuer, "uma-user", List.of(), 300)));
-    }
-
-    private int syncStations(String sub, List<String> roles, String origin, boolean syncState) throws Exception {
-        var body = JSON.writeValueAsString(List.of(Map.of("id", "s1", "name", "n", "stationType", "TestType", "origin", origin)));
-        var req = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/json/syncStations/TestType?onlyActivation=false&syncState=" + syncState))
+    private int syncStations(String sub, List<String> roles) throws Exception {
+        var body = JSON.writeValueAsString(List.of(Map.of("id", "s1", "name", "n", "stationType", "TestType", "origin", "neogy")));
+        var req = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/json/syncStations/TestType"))
                 .header("Authorization", "Bearer " + token(signingKey, issuer, sub, roles, 300))
                 .header("Content-Type", "application/json")
                 .POST(BodyPublishers.ofString(body)).build();
@@ -229,50 +197,10 @@ public class SecurityITTest extends WriterSetupTest {
                 "userinfo_endpoint", oidc + "/userinfo",
                 "subject_types_supported", List.of("public"),
                 "id_token_signing_alg_values_supported", List.of("RS256"))));
-        keycloak.createContext("/auth/realms/" + REALM + "/.well-known/uma2-configuration", ex -> reply(ex, 200, Map.of(
-                "issuer", realmUrl,
-                "token_endpoint", oidc + "/token",
-                "resource_registration_endpoint", realmUrl + "/authz/protection/resource_set",
-                "permission_endpoint", realmUrl + "/authz/protection/permission")));
         keycloak.createContext("/auth/realms/" + REALM + "/protocol/openid-connect/certs", ex -> {
             var set = new JWKSet(signingKey.toPublicJWK());
             replyRaw(ex, 200, set.toString());
         });
-        // client credentials (PAT for protection API) and UMA ticket grant
-        keycloak.createContext("/auth/realms/" + REALM + "/protocol/openid-connect/token", ex -> {
-            String form = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-            if (form.contains("client_credentials")) {
-                reply(ex, 200, Map.of("access_token", fakeJwt("pat"), "token_type", "Bearer", "expires_in", 300));
-                return;
-            }
-            String sub = subjectOf(ex.getRequestHeaders().getFirst("Authorization"));
-            boolean permitted = "uma-user".equals(sub);
-            if (!permitted) {
-                reply(ex, 403, Map.of("error", "access_denied", "error_description", "not_authorized"));
-            } else if (URLDecoder.decode(form, StandardCharsets.UTF_8).contains("response_mode=permissions")) {
-                replyRaw(ex, 200, "[{\"rsid\":\"res-1\",\"rsname\":\"station\",\"scopes\":[\"write\"]}]");
-            } else {
-                reply(ex, 200, Map.of("access_token", fakeJwt("rpt"), "token_type", "Bearer", "expires_in", 300));
-            }
-        });
-        keycloak.createContext("/auth/realms/" + REALM + "/authz/protection/resource_set", ex -> replyRaw(ex, 200,
-                "[{\"_id\":\"res-1\",\"name\":\"station\",\"uris\":[\"" + UMA_URI + "\"]}]"));
-    }
-
-    private static String fakeJwt(String sub) throws java.io.IOException {
-        try {
-            return token(signingKey, issuer, sub, List.of(), 300);
-        } catch (Exception e) {
-            throw new java.io.IOException(e);
-        }
-    }
-
-    private static String subjectOf(String authHeader) {
-        try {
-            return SignedJWT.parse(authHeader.substring("Bearer ".length())).getJWTClaimsSet().getSubject();
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     private static void reply(HttpExchange ex, int status, Object body) throws java.io.IOException {
