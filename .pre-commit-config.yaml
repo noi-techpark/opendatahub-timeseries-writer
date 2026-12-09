@@ -3,3 +3,17 @@ repos:
     rev: v6.0.0
     hooks:
     - id: reuse
+-   repo: local
+    hooks:
+    - id: mvn-validate
+      name: Spotless + Maven Enforcer
+      entry: mvn -B -q validate
+      language: system
+      files: '\.java$|(^|/)pom\.xml$'
+      pass_filenames: false
+    - id: spotbugs
+      name: SpotBugs
+      entry: mvn -B -q -DskipTests compile spotbugs:check
+      language: system
+      files: '\.java$|(^|/)pom\.xml$|spotbugs-exclude\.xml$'
+      pass_filenames: false

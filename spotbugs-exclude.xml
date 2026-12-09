@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+SPDX-License-Identifier: CC0-1.0
+-->
+<FindBugsFilter>
+	<!-- Stateless bearer-token API (no cookies/sessions), CSRF protection does not apply -->
+	<Match>
+		<Class name="com.opendatahub.timeseries.bdp.writer.writer.config.WebSecurity"/>
+		<Bug pattern="SPRING_CSRF_PROTECTION_DISABLED"/>
+	</Match>
+</FindBugsFilter>
