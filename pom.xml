@@ -50,7 +50,7 @@ SPDX-License-Identifier: CC0-1.0
 		<dependency>
 			<groupId>net.logstash.logback</groupId>
 			<artifactId>logstash-logback-encoder</artifactId>
-			<version>8.0</version>
+			<version>8.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
