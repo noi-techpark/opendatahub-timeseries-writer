@@ -10,7 +10,6 @@ SPDX-License-Identifier: CC0-1.0
 	<groupId>com.opendatahub.timeseries.bdp</groupId>
 	<artifactId>core</artifactId>
 	<packaging>pom</packaging>
-	<!-- Make sure to update also .github/workflows + must correspond to project.properties.revision -->
 	<version>10.0.0</version>
 	<inceptionYear>2019</inceptionYear>
 
@@ -23,8 +22,6 @@ SPDX-License-Identifier: CC0-1.0
 	</parent>
 
 	<properties>
-		<!-- Make sure to update also .github/workflows + must correspond to project.version -->
-		<revision>9.3.0</revision>
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
 		<java.version>21</java.version>
@@ -32,17 +29,9 @@ SPDX-License-Identifier: CC0-1.0
 		<dependency.locations.enabled>false</dependency.locations.enabled>
 	</properties>
 
-	<repositories>
-		<repository>
-			<id>maven-repo.opendatahub.com</id>
-			<url>https://maven-repo.opendatahub.com/release</url>
-		</repository>
-	</repositories>
-
 	<modules>
 		<module>dto</module>
 		<module>writer</module>
-		<module>client</module>
 	</modules>
 
 	<dependencyManagement>
@@ -71,14 +60,6 @@ SPDX-License-Identifier: CC0-1.0
 	</dependencies>
 
 	<build>
-		<extensions>
-			<extension>
-				<groupId>org.springframework.build</groupId>
-				<artifactId>aws-maven</artifactId>
-				<version>5.0.0.RELEASE</version>
-			</extension>
-		</extensions>
-
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -177,41 +158,8 @@ SPDX-License-Identifier: CC0-1.0
 					<dependencyLocationsEnabled>false</dependencyLocationsEnabled>
 				</configuration>
 			</plugin>
-			<!--
-				The maven-source-plugin can be used to generate a source code
-				jar file for a project. Deploying this source jar to a remote
-				repository can be useful for other developers so that they can
-				'attach source' and debug into the project source code. Mainly
-				useful for the client / dto libraries used in data
-				collectors.
-			-->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-source-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>attach-sources</id>
-						<goals>
-							<goal>jar-no-fork</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
 		</plugins>
 
 	</build>
-
-	<distributionManagement>
-		<snapshotRepository>
-			<id>maven-repo.opendatahub.com-snapshot</id>
-			<name>Open Data Hub AWS S3 Snapshot Repository</name>
-			<url>s3://it.bz.opendatahub/snapshot</url>
-		</snapshotRepository>
-		<repository>
-			<id>maven-repo.opendatahub.com-release</id>
-			<name>Open Data Hub AWS S3 Release Repository</name>
-			<url>s3://it.bz.opendatahub/release</url>
-		</repository>
-	</distributionManagement>
 
 </project>

@@ -8,7 +8,7 @@ set -xeuo pipefail
 
 CMD="$@"
 
-find dto/ writer/ client/ -maxdepth 0 -type d -exec sh -c "cd \"{}\" && $CMD" \;
+find dto/ writer/ -maxdepth 0 -type d -exec sh -c "cd \"{}\" && $CMD" \;
 
 exit 0
 

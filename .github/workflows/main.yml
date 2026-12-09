@@ -3,15 +3,15 @@ name: CI/CD
 on:
   push:
     paths-ignore:
+      - '*.md'
       - 'client/**'
       - '.github/workflows/sdk.yml'
-      - '*.md'
       - 'openapi3.yml'
   pull_request:
     paths-ignore:
+      - '*.md'
       - 'client/**'
       - '.github/workflows/sdk.yml'
-      - '*.md'
       - 'openapi3.yml'
 
 env:
