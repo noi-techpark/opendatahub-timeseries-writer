@@ -28,7 +28,6 @@ import com.opendatahub.timeseries.bdp.dto.dto.StationDto;
 import com.opendatahub.timeseries.bdp.dto.dto.StationList;
 import com.opendatahub.timeseries.bdp.dto.utils.Utils;
 import jakarta.annotation.PostConstruct;
-import jakarta.annotation.Resource;
 import reactor.core.publisher.Mono;
 
 import static net.logstash.logback.argument.StructuredArguments.v;

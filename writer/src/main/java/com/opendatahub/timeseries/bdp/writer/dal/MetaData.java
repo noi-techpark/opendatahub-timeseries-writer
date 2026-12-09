@@ -35,7 +35,7 @@ import jakarta.persistence.Table;
  *
  */
 @Entity
-@Table(name = "metadata", 
+@Table(name = "metadata",
 	indexes = @Index(columnList = "station_id, created_on")
 )
 public class MetaData {

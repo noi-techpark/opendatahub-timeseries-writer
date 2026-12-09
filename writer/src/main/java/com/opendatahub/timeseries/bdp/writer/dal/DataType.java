@@ -183,7 +183,7 @@ public class DataType {
 	 */
 	public static List<String> findTypeNames(EntityManager em) {
 		return em.createQuery("SELECT t.cname FROM DataType t GROUP BY t.cname", String.class)
-				 .getResultList();
+				.getResultList();
 	}
 
 	/**

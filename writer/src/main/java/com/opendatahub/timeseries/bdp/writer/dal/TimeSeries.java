@@ -4,9 +4,6 @@
 
 package com.opendatahub.timeseries.bdp.writer.dal;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -18,13 +15,9 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import org.hibernate.Session;
-import org.postgresql.util.PGobject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.opendatahub.timeseries.bdp.dto.dto.DataMapDto;
 import com.opendatahub.timeseries.bdp.dto.dto.RecordDtoImpl;
 import com.opendatahub.timeseries.bdp.dto.dto.SimpleRecordDto;
@@ -364,7 +357,7 @@ public class TimeSeries {
 			return table;
 		}
 	}
-	
+
 	/**
 	 * <p>
 	 * persists all measurement data send to the writer from data collectors to the
@@ -373,7 +366,7 @@ public class TimeSeries {
 	 * it also updates the newest measurement in {@link MeasurementAbstract}, if it
 	 * really is newer
 	 * </p>
-	 * 
+	 *
 	 * @param em          entity manager
 	 * @param stationType typology of the specific station, e.g., MeteoStation,
 	 *                    EnvironmentStation
@@ -407,12 +400,12 @@ public class TimeSeries {
 				.flatMap(s -> s.getBranch().keySet().stream())
 				.distinct()
 				.collect(Collectors.toSet());
-			
+
 			LOG.debug("Loading types");
 			var types = DataType.findByCnames(em, typeNames)
 				.stream()
 				.collect(Collectors.toMap(DataType::getCname, Function.identity()));
-			
+
 			LOG.debug("Loading latest");
 			// tree stationcode/type.cname/period/table
 			var measurements = MeasurementAbstract.findLatest(em, stations.values(), types.values())
@@ -541,15 +534,15 @@ public class TimeSeries {
 				log.warn(String.format("Skipped %d records due to timestamp for type: [%s, (%s)]", skippedCount,
 						stationType, String.join(", ", skippedDataTypes)));
 			}
-			
+
 			// Performance optimizations to leverage hibernate batch operations
 			// For that we do all the inserts and updates grouped
-			
+
 			// Sort the timeseries per table, because hibernate only batches per table
 			allSeries = allSeries.stream()
 				.filter(s -> !s.getMeasures().isEmpty())
 				.sorted((l, r) -> l.getTable().compareTo(r.getTable())).toList();
-			
+
 			LOG.debug("Starting insert");
 
 			em.getTransaction().begin();
@@ -558,11 +551,11 @@ public class TimeSeries {
 				.map(s -> s.timeseries)
 				.filter(t -> t.id == null)
 				.forEach(t -> em.persist(t));
-			
+
 			allSeries.stream()
 				.flatMap(s -> s.measures.stream())
 				.forEach(m -> em.persist(m));
-			
+
 			LOG.debug("updating latest");
 			for (Series s : allSeries) {
 				s.updateLatest(em, createdOn);
@@ -617,14 +610,14 @@ public class TimeSeries {
 		private RecordDtoImpl newest;
 		private TimeSeries timeseries;
 		private Provenance provenance;
-		
+
 		public String getTable(){
 			return timeseries.value_table.name();
 		}
 
 		public boolean fits(Station station, DataType type, Integer period, ValueTable table) {
-			return station.getId().equals(timeseries.station.getId()) 
-				&& type.getId().equals(timeseries.getType().getId()) 
+			return station.getId().equals(timeseries.station.getId())
+				&& type.getId().equals(timeseries.getType().getId())
 				&& period.equals(timeseries.period)
 				&& table.equals(timeseries.getValueTable());
 		}

@@ -6,5 +6,5 @@
 package com.opendatahub.timeseries.bdp.client;
 
 public class PusherTest {
-	
+
 }

@@ -181,7 +181,7 @@ public class DataRetrievalITTest extends WriterSetupTest {
 				DataMapDto.build(provenance.getUuid(), station.getStationcode(), type.getCname(), values));
 		assertEquals(HttpStatus.CREATED, result.getStatusCode());
 	}
-	
+
 	@Test
 	public void testPushRecords(){
 		DataType tCount = new DataType("reccount", "", "Fake type", "test");
@@ -198,11 +198,11 @@ public class DataRetrievalITTest extends WriterSetupTest {
 		recs.add(new SimpleRecordDto(ts+2, 1.2, 600));
 		var dmResult = dataManager.pushRecords(STATION_TYPE, null, DataMapDto.build(provenance.getUuid(), station.getStationcode(), tCount.getCname(), recs));
 		assertEquals(HttpStatus.CREATED, dmResult.getStatusCode());
-		
+
 		var qResult = em.createQuery("select count(*) from MeasurementHistory where timeseries.type.id = " + tCount.getId(), Long.class).getSingleResult();
 		// all there
 		assertEquals(3L, qResult.intValue());
-		
+
 		// Should ignore the timestamp duplicate
 		recs.clear();
 		recs.add(new SimpleRecordDto(ts, 1.3, 600));
@@ -224,7 +224,7 @@ public class DataRetrievalITTest extends WriterSetupTest {
 		qResult = em.createQuery("select count(*) from MeasurementHistory where timeseries.type.id = " + tCount.getId(), Long.class).getSingleResult();
 		assertEquals(7, qResult.intValue());
 	}
-	
+
 	@Test
 	public void testPartitionDef(){
 		em.getTransaction().begin();
@@ -238,11 +238,11 @@ public class DataRetrievalITTest extends WriterSetupTest {
 		em.persist(new PartitionDef(part3, "or3", "s1", null, null));
 		em.persist(new PartitionDef(part3, "or3", null, type, null));
 		em.getTransaction().commit();
-		
+
 		System.out.println(" -------------- Dumping partition_def: ");
 		System.out.println(em.createQuery("select partitiondef from PartitionDef partitiondef").getResultList());
 
-		
+
 		// should not find, because or2 is only defined for specific period
 		assertNull(PartitionDef.findPartition(em, "or2", "s1", type, null));
 		// should find, because matches exactly

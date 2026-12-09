@@ -165,8 +165,8 @@ public class StationDto implements Serializable {
 	@JsonIgnore
 	public boolean isValid() {
 		return id != null && !id.isEmpty()
-						  && stationType != null && !stationType.isEmpty()
-						  && name != null && !name.isEmpty();
+						&& stationType != null && !stationType.isEmpty()
+						&& name != null && !name.isEmpty();
 	}
 
 	@JsonIgnore

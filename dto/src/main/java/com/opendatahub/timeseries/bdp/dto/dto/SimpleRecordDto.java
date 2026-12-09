@@ -86,4 +86,3 @@ public class SimpleRecordDto extends RecordDtoImpl {
 	}
 
 }
-

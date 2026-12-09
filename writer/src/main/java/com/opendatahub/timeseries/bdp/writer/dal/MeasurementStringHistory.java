@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import jakarta.persistence.UniqueConstraint;
 
-@Table(name = "measurementstringhistory", 
+@Table(name = "measurementstringhistory",
 	indexes = { @Index( columnList = "timeseries_id, timestamp") },
 	uniqueConstraints = { @UniqueConstraint(columnNames = { "timeseries_id", "timestamp" })}
 )

@@ -64,7 +64,7 @@ import jakarta.persistence.UniqueConstraint;
  * @author Bertolla Patrick
  * @author Peter Moser
  */
-@Table(name = "station", 
+@Table(name = "station",
 	uniqueConstraints = @UniqueConstraint(columnNames = { "stationcode", "stationtype" }),
 	indexes = {
 		@Index(columnList = "parent_id"),
@@ -226,7 +226,7 @@ public class Station {
 	 */
 	public static List<String> findStationTypes(EntityManager em) {
 		return em.createQuery("SELECT station.stationtype FROM Station station GROUP BY station.stationtype", String.class)
-				 .getResultList();
+				.getResultList();
 	}
 
 	/**
@@ -314,7 +314,7 @@ public class Station {
 			var allStations = findStationsByCodes(em, stationType, data.stream().map(StationDto::getId).collect(Collectors.toSet()))
 				.stream()
 				.collect(Collectors.toMap(Station::getStationcode, Function.identity()));
-			
+
 			Map<String, Map<String, Station>> allParents = getAllParents(em, data);
 
 			for (StationDto dto : data) {
@@ -366,13 +366,13 @@ public class Station {
 		}
 	}
 
-	/* 
+	/*
 		Load all referenced stations as a tree of type / code / station
 
 		Previously, the parent station references did not have a type, only a code.
 		This lead to duplicate key issues because stationcodes are only unique per type
 		A new field parentStationType was introduced, but we still keep the old behavior for compatibility
-		
+
 		In case the old behavior triggers, the top level type is an empty string
 	 */
 	private static Map<String, Map<String, Station>> getAllParents(EntityManager em, List<StationDto> data) {
@@ -380,7 +380,7 @@ public class Station {
 		.collect(Collectors.partitioningBy(
 			s -> s.getParentStationType() != null && !s.getParentStationType().isEmpty()
 		));
-		
+
 		Map<String, Map<String, Station>> allParents = parentsHasType.get(true).stream()
 				.collect(Collectors.groupingBy(
 						StationDto::getParentStationType,
@@ -391,7 +391,7 @@ public class Station {
 				.collect(Collectors.groupingBy(
 						Station::getStationtype,
 						Collectors.toMap(Station::getStationcode, Function.identity())));
-		
+
 		// If no parent reference has a type, switch to the old behavior and search by code only
 		if (parentsHasType.get(true).isEmpty() && !parentsHasType.get(false).isEmpty()) {
 			// find all stations where we only have code
@@ -442,8 +442,8 @@ public class Station {
 		}
 		existingStation.setOrigin(dto.getOrigin());
 		if (dto.getParentStation() != null) {
-			Station parent = null; 
-			
+			Station parent = null;
+
 			// The parents are a cache, where we look up all parents in a single batch beforehand
 			// set up in a type / code / station tree
 			// Note that the type is not necessarily the type of the station in the database, but the type that was specified when looking it up,
@@ -459,7 +459,7 @@ public class Station {
 				throw new Exception("Could not find parent station " + dto.getParentStation() + " of type " + dto.getParentStationType());
 			}
 		}
-		
+
 		/* We do not need to check for NULL, nor empty strings, because the writer will take care of that */
 		existingStation.setName(dto.getName());
 		existingStation.setActive(true);

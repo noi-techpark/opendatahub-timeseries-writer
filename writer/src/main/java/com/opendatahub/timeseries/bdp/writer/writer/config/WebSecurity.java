@@ -73,7 +73,7 @@ public class WebSecurity {
 		});
 		return jwtConverter;
 	}
-	
+
 	@Bean
 	/** Main entry point authorization configuration for all endpoints */
 	public SecurityFilterChain oauthFilter(HttpSecurity http) throws Exception {

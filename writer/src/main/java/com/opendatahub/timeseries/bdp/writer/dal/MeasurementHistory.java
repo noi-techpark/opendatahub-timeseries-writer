@@ -22,7 +22,7 @@ import jakarta.persistence.UniqueConstraint;
  * @author Peter Moser
  * @author Patrick Bertolla
  */
-@Table(name = "measurementhistory", 
+@Table(name = "measurementhistory",
 	indexes = { @Index( columnList = "timeseries_id, timestamp") },
 	uniqueConstraints = { @UniqueConstraint(columnNames = { "timeseries_id", "timestamp" })}
 )

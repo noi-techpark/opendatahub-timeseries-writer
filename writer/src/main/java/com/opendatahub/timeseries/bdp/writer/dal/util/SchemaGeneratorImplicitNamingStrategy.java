@@ -100,4 +100,3 @@ public class SchemaGeneratorImplicitNamingStrategy extends ImplicitNamingStrateg
 		return name.substring(0, h + 1) + "_" + name.substring(name.length() - h) + "_";
 	}
 }
-

@@ -10,20 +10,20 @@ import java.io.Serializable;
 public class OpendatahubException implements Serializable{
 
 	/**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = -4321307588943252863L;
 
 	public OpendatahubException() {
 	}
-	
+
 	public OpendatahubException(String name, String descString) {
 		this.exceptionName = name;
 		this.exceptionMessage = descString;
 	}
 	public OpendatahubException(Throwable exception) {
 		this.exceptionMessage = exception.getMessage();
-		this.exceptionName = exception.getClass().getName();	
+		this.exceptionName = exception.getClass().getName();
 	}
 
 
@@ -42,5 +42,5 @@ public class OpendatahubException implements Serializable{
 	public void setExceptionName(String exceptionName) {
 		this.exceptionName = exceptionName;
 	}
-	
+
 }

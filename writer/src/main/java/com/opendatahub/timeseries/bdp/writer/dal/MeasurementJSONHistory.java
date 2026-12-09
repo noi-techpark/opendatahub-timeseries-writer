@@ -25,7 +25,7 @@ import jakarta.persistence.UniqueConstraint;
  *
  * @author Patrick Bertolla
  */
-@Table(name = "measurementjsonhistory", 
+@Table(name = "measurementjsonhistory",
 	indexes = { @Index( columnList = "timeseries_id, timestamp") },
 	uniqueConstraints = { @UniqueConstraint(columnNames = { "timeseries_id", "timestamp" })}
 )
@@ -57,7 +57,7 @@ public class MeasurementJSONHistory extends MeasurementAbstractHistory {
 			this.setJsonValue(((Map<String, Object>) value));
 		}
 	}
-	
+
 	@Override
 	public Object getValue() {
 		return jsonValue;

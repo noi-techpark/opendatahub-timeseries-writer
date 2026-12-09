@@ -54,7 +54,7 @@ public class OAuth2ClientCredentialsFlowConfig {
 
 	@Bean
 	OAuth2AuthorizedClientManager authorizedClientManager(ClientRegistrationRepository clientRegistrationRepository,
-															 OAuth2AuthorizedClientService clientService) {
+															OAuth2AuthorizedClientService clientService) {
 		OAuth2AuthorizedClientProvider authorizedClientProvider =
 				OAuth2AuthorizedClientProviderBuilder.builder()
 						.authorizationCode()

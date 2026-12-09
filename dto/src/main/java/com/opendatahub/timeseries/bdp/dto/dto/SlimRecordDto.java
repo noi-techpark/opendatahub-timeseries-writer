@@ -15,10 +15,10 @@ public class SlimRecordDto {
 	private Long created_on;
 	private Object value;
 	private Integer period;
-	
+
 	public SlimRecordDto() {
 	}
-	
+
 	public SlimRecordDto(Long timestamp, Object value, Integer period, Long created_on) {
 		super();
 		this.timestamp = timestamp;
@@ -51,5 +51,5 @@ public class SlimRecordDto {
 	public void setCreated_on(Long created_on) {
 		this.created_on = created_on;
 	}
-	
+
 }

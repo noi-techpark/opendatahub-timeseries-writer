@@ -55,8 +55,8 @@ public class PartitionDef {
 
 	@Column
 	public Integer period;
-	
-	
+
+
 	public PartitionDef(){}
 
 	public PartitionDef(Partition partition, String origin, String stationtype, DataType type, Integer period) {
@@ -70,16 +70,16 @@ public class PartitionDef {
 	public static Partition findPartition(EntityManager em, String origin, String stationType, DataType type, Integer period) {
 		String jpql = """
 				WITH scored AS (
-				    SELECT pd.partition as partition,
-				           (CASE WHEN pd.origin = :origin THEN 1 ELSE 0 END +
-				            CASE WHEN pd.stationtype = :stationType THEN 1 ELSE 0 END +
-				            CASE WHEN pd.type.id = :typeId THEN 1 ELSE 0 END +
-				            CASE WHEN pd.period = :period THEN 1 ELSE 0 END) as score
-				    FROM PartitionDef pd
-				    WHERE (pd.origin = :origin OR pd.origin IS NULL)
-				      AND (pd.stationtype = :stationType OR pd.stationtype IS NULL)
-				      AND (pd.type.id = :typeId OR pd.type.id IS NULL)
-				      AND (pd.period = :period OR pd.period IS NULL)
+					SELECT pd.partition as partition,
+						(CASE WHEN pd.origin = :origin THEN 1 ELSE 0 END +
+							CASE WHEN pd.stationtype = :stationType THEN 1 ELSE 0 END +
+							CASE WHEN pd.type.id = :typeId THEN 1 ELSE 0 END +
+							CASE WHEN pd.period = :period THEN 1 ELSE 0 END) as score
+					FROM PartitionDef pd
+					WHERE (pd.origin = :origin OR pd.origin IS NULL)
+					AND (pd.stationtype = :stationType OR pd.stationtype IS NULL)
+					AND (pd.type.id = :typeId OR pd.type.id IS NULL)
+					AND (pd.period = :period OR pd.period IS NULL)
 				)
 				SELECT s.partition
 				FROM scored s
