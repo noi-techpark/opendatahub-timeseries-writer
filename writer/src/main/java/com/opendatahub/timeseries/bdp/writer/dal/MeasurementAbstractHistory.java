@@ -35,102 +35,102 @@ import jakarta.persistence.MappedSuperclass;
 @MappedSuperclass
 @IdClass(MeasurementAbstractHistory.MeasurementHistoryId.class)
 public abstract class MeasurementAbstractHistory implements Serializable {
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    @Id
-    @Column(name = "timestamp", nullable = false)
-    private Date timestamp;
+	@Id
+	@Column(name = "timestamp", nullable = false)
+	private Date timestamp;
 
-    @Id
+	@Id
 	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-    @JoinColumn(name = "timeseries_id")
-    private TimeSeries timeseries;
+	@JoinColumn(name = "timeseries_id")
+	private TimeSeries timeseries;
 
-    @ManyToOne(optional = true, fetch = FetchType.LAZY)
-    private Provenance provenance;
+	@ManyToOne(optional = true, fetch = FetchType.LAZY)
+	private Provenance provenance;
 
-    @Column(nullable = false)
-    private Date created_on;
+	@Column(nullable = false)
+	private Date created_on;
 
-    @ManyToOne(optional = false)
-    private Partition partition;
+	@ManyToOne(optional = false)
+	private Partition partition;
 
-    protected MeasurementAbstractHistory() {
-        this.created_on = new Date();
-    }
+	protected MeasurementAbstractHistory() {
+		this.created_on = new Date();
+	}
 
-    protected MeasurementAbstractHistory(TimeSeries timeseries, Date timestamp) {
-        this.timestamp = timestamp;
-        this.timeseries = timeseries;
-        this.created_on = new Date();
-    }
+	protected MeasurementAbstractHistory(TimeSeries timeseries, Date timestamp) {
+		this.timestamp = timestamp;
+		this.timeseries = timeseries;
+		this.created_on = new Date();
+	}
 
-    public Date getCreated_on() {
-        return created_on;
-    }
+	public Date getCreated_on() {
+		return created_on;
+	}
 
-    public void setCreated_on(Date created_on) {
-        this.created_on = created_on;
-    }
+	public void setCreated_on(Date created_on) {
+		this.created_on = created_on;
+	}
 
-    public Date getTimestamp() {
-        return timestamp;
-    }
+	public Date getTimestamp() {
+		return timestamp;
+	}
 
-    public void setTimestamp(Date timestamp) {
-        this.timestamp = timestamp;
-    }
+	public void setTimestamp(Date timestamp) {
+		this.timestamp = timestamp;
+	}
 
-    public Provenance getProvenance() {
-        return provenance;
-    }
+	public Provenance getProvenance() {
+		return provenance;
+	}
 
-    public void setProvenance(Provenance provenance) {
-        this.provenance = provenance;
-    }
+	public void setProvenance(Provenance provenance) {
+		this.provenance = provenance;
+	}
 
-    public TimeSeries getTimeseries() {
-        return timeseries;
-    }
+	public TimeSeries getTimeseries() {
+		return timeseries;
+	}
 
-    public void setTimeseries(TimeSeries timeseries) {
-        this.timeseries = timeseries;
-    }
+	public void setTimeseries(TimeSeries timeseries) {
+		this.timeseries = timeseries;
+	}
 
-    public Partition getPartition() {
-        return partition;
-    }
+	public Partition getPartition() {
+		return partition;
+	}
 
-    public void setPartition(Partition partition) {
-        this.partition = partition;
-    }
+	public void setPartition(Partition partition) {
+		this.partition = partition;
+	}
 
-    public abstract void setValue(Object value);
+	public abstract void setValue(Object value);
 
-    public abstract Object getValue();
+	public abstract Object getValue();
 
-    /** History records don't have an ID, but they are unique for each timeseries_id and timestamp, so we use that as composite for JPA */
-    public static class MeasurementHistoryId implements Serializable {
-        private static final long serialVersionUID = 1L;
+	/** History records don't have an ID, but they are unique for each timeseries_id and timestamp, so we use that as composite for JPA */
+	public static class MeasurementHistoryId implements Serializable {
+		private static final long serialVersionUID = 1L;
 
-        public Long timeseries; // Must match field name and be the ID type of TimeSeries
-        public Date timestamp;
-        
-        public MeasurementHistoryId(){
-        }
+		public Long timeseries; // Must match field name and be the ID type of TimeSeries
+		public Date timestamp;
+		
+		public MeasurementHistoryId(){
+		}
 
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof MeasurementHistoryId)) return false;
-            MeasurementHistoryId that = (MeasurementHistoryId) o;
-            return Objects.equals(timeseries, that.timeseries)
-                && Objects.equals(timestamp, that.timestamp);
-        }
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) return true;
+			if (!(o instanceof MeasurementHistoryId)) return false;
+			MeasurementHistoryId that = (MeasurementHistoryId) o;
+			return Objects.equals(timeseries, that.timeseries)
+				&& Objects.equals(timestamp, that.timestamp);
+		}
 
-        @Override
-        public int hashCode() {
-            return Objects.hash(timeseries, timestamp);
-        }
-    }
+		@Override
+		public int hashCode() {
+			return Objects.hash(timeseries, timestamp);
+		}
+	}
 }

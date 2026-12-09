@@ -19,9 +19,9 @@ public class CustomHealthIndicator implements HealthIndicator {
 
 	private static final Logger LOG = LoggerFactory.getLogger(CustomHealthIndicator.class);
 
-    @Override
-    public Health health() {
+	@Override
+	public Health health() {
 		LOG.info("Health check", v("api_health_info", Utils.mapOf("status", "HEALTHY")));
-        return Health.up().build();
-    }
+		return Health.up().build();
+	}
 }

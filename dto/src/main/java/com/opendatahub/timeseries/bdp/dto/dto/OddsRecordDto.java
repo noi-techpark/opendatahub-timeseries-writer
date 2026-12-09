@@ -19,15 +19,15 @@ public class OddsRecordDto implements Serializable{
 
 		private Long utcInMs;
 
-	    private Integer station_id;
-	    
-	    private Integer local_id;
+		private Integer station_id;
+		
+		private Integer local_id;
 
-	    private String mac;
+		private String mac;
 
-	    private Date gathered_on;
-	    
-	    private String stationcode;
+		private Date gathered_on;
+		
+		private String stationcode;
 
 
 		public String getStationcode() {

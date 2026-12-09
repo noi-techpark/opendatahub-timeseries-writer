@@ -12,7 +12,7 @@ SPDX-License-Identifier: CC0-1.0
 	<packaging>pom</packaging>
 	<!-- Make sure to update also .github/workflows + must correspond to project.properties.revision -->
 	<version>10.0.0</version>
-    <inceptionYear>2019</inceptionYear>
+	<inceptionYear>2019</inceptionYear>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -72,12 +72,12 @@ SPDX-License-Identifier: CC0-1.0
 
 	<build>
 		<extensions>
-            <extension>
-                <groupId>org.springframework.build</groupId>
-                <artifactId>aws-maven</artifactId>
-                <version>5.0.0.RELEASE</version>
-            </extension>
-        </extensions>
+			<extension>
+				<groupId>org.springframework.build</groupId>
+				<artifactId>aws-maven</artifactId>
+				<version>5.0.0.RELEASE</version>
+			</extension>
+		</extensions>
 
 		<plugins>
 			<plugin>
@@ -113,16 +113,16 @@ SPDX-License-Identifier: CC0-1.0
 	</build>
 
 	<distributionManagement>
-        <snapshotRepository>
-            <id>maven-repo.opendatahub.com-snapshot</id>
-            <name>Open Data Hub AWS S3 Snapshot Repository</name>
-            <url>s3://it.bz.opendatahub/snapshot</url>
-        </snapshotRepository>
-        <repository>
-            <id>maven-repo.opendatahub.com-release</id>
-            <name>Open Data Hub AWS S3 Release Repository</name>
-            <url>s3://it.bz.opendatahub/release</url>
-        </repository>
-    </distributionManagement>
+		<snapshotRepository>
+			<id>maven-repo.opendatahub.com-snapshot</id>
+			<name>Open Data Hub AWS S3 Snapshot Repository</name>
+			<url>s3://it.bz.opendatahub/snapshot</url>
+		</snapshotRepository>
+		<repository>
+			<id>maven-repo.opendatahub.com-release</id>
+			<name>Open Data Hub AWS S3 Release Repository</name>
+			<url>s3://it.bz.opendatahub/release</url>
+		</repository>
+	</distributionManagement>
 
 </project>

@@ -6,21 +6,21 @@ Copyright © 2019 NOI Techpark - Südtirol / Alto Adige (info@opendatahub.com)
 SPDX-License-Identifier: GPL-3.0-only
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-        <groupId>com.opendatahub.timeseries.bdp</groupId>
-        <artifactId>core</artifactId>
+		<groupId>com.opendatahub.timeseries.bdp</groupId>
+		<artifactId>core</artifactId>
 		<version>10.0.0</version>
-        <relativePath>../pom.xml</relativePath>
-    </parent>
+		<relativePath>../pom.xml</relativePath>
+	</parent>
 
 	<packaging>jar</packaging>
-    <groupId>com.opendatahub.timeseries.bdp</groupId>
-    <artifactId>dto</artifactId>
-    <description>Data Transport Objects for an object-relational mapping</description>
+	<groupId>com.opendatahub.timeseries.bdp</groupId>
+	<artifactId>dto</artifactId>
+	<description>Data Transport Objects for an object-relational mapping</description>
 
-    <dependencies>
+	<dependencies>
 		<!-- Generator for UUIDs out of a key/value map -->
 		<dependency>
 			<groupId>com.fasterxml.uuid</groupId>
@@ -28,6 +28,6 @@ SPDX-License-Identifier: GPL-3.0-only
 			<version>4.3.0</version>
 		</dependency>
 
-    </dependencies>
+	</dependencies>
 
 </project>

@@ -88,16 +88,16 @@ public class SchemaGenerator {
 		 * Show what we load, to be sure we dump the correct entities...
 		 */
 		ClassLoader cl = ClassLoader.getSystemClassLoader();
-        URL[] urls = ((URLClassLoader)cl).getURLs();
-        System.out.println("Your class path contains the following files:");
-        for(URL url: urls){
-        	System.out.println("  -> " + url.getFile());
-        }
+		URL[] urls = ((URLClassLoader)cl).getURLs();
+		System.out.println("Your class path contains the following files:");
+		for(URL url: urls){
+			System.out.println("  -> " + url.getFile());
+		}
 
 		/*
 		 * Find all classes annotated with @Entity
 		 */
-        System.out.println("Search for @Entity annotated classes inside '" + pathPrefix + "'.");
+		System.out.println("Search for @Entity annotated classes inside '" + pathPrefix + "'.");
 		Reflections reflections = new Reflections(pathPrefix);
 		Set<Class<?>> typesAnnotatedWith = reflections.getTypesAnnotatedWith(Entity.class);
 

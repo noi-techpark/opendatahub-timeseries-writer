@@ -22,13 +22,13 @@ public class MeasurementStringHistory extends MeasurementAbstractHistory {
 	@Transient
 	private static final long serialVersionUID = 8968054299664379971L;
 
-    /*
-     * Make sure all subclasses of MHistory contain different value names. If these
-     * variable names would be called the same, but with different data types
-     * Hibernate would complain about not being able to create a SQL UNION.
-     * Ex. private String value; and private Double value; would not work
-     *     inside MeasurementStringHistory and MeasurementHistory respectively
-     */
+	/*
+	 * Make sure all subclasses of MHistory contain different value names. If these
+	 * variable names would be called the same, but with different data types
+	 * Hibernate would complain about not being able to create a SQL UNION.
+	 * Ex. private String value; and private Double value; would not work
+	 *     inside MeasurementStringHistory and MeasurementHistory respectively
+	 */
 	@Column(nullable = false)
 	private String stringValue;
 

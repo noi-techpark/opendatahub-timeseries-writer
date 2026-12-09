@@ -7,22 +7,22 @@ SPDX-License-Identifier: CC0-1.0
 -->
 
 <persistence xmlns="http://java.sun.com/xml/ns/persistence"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
-        version="2.0">
-    <persistence-unit name="jpa-persistence" transaction-type="RESOURCE_LOCAL">
-       <properties>
-           <property name="hibernate.default_schema" value="intimev2"/>
-           <property name="hibernate.hbm2ddl.auto" value="none"/>
-           <property name="hibernate.connection.provider_class" value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
-           <property name="hibernate.hikari.dataSourceClassName" value="org.postgresql.ds.PGSimpleDataSource"/>
-           <property name="hibernate.hikari.maximumPoolSize" value="2" />
-           <property name="hibernate.id.new_generator_mappings" value="true"/>
-           <property name="hibernate.show_sql" value="true"/>
-           <property name="hibernate.hbm2dll.extra_physical_table_types" value="MATERIALIZED VIEW"/>
-           <property name="hibernate.implicit_naming_strategy" value="com.opendatahub.timeseries.bdp.writer.dal.util.SchemaGeneratorImplicitNamingStrategy"/>
-           <property name="hibernate.cache.use_second_level_cache" value="true"/>
-           <property name="hibernate.cache.region.factory_class" value="org.hibernate.cache.jcache.JCacheRegionFactory"/>
-        </properties>
-    </persistence-unit>
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
+		version="2.0">
+	<persistence-unit name="jpa-persistence" transaction-type="RESOURCE_LOCAL">
+	   <properties>
+		   <property name="hibernate.default_schema" value="intimev2"/>
+		   <property name="hibernate.hbm2ddl.auto" value="none"/>
+		   <property name="hibernate.connection.provider_class" value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+		   <property name="hibernate.hikari.dataSourceClassName" value="org.postgresql.ds.PGSimpleDataSource"/>
+		   <property name="hibernate.hikari.maximumPoolSize" value="2" />
+		   <property name="hibernate.id.new_generator_mappings" value="true"/>
+		   <property name="hibernate.show_sql" value="true"/>
+		   <property name="hibernate.hbm2dll.extra_physical_table_types" value="MATERIALIZED VIEW"/>
+		   <property name="hibernate.implicit_naming_strategy" value="com.opendatahub.timeseries.bdp.writer.dal.util.SchemaGeneratorImplicitNamingStrategy"/>
+		   <property name="hibernate.cache.use_second_level_cache" value="true"/>
+		   <property name="hibernate.cache.region.factory_class" value="org.hibernate.cache.jcache.JCacheRegionFactory"/>
+		</properties>
+	</persistence-unit>
 </persistence>

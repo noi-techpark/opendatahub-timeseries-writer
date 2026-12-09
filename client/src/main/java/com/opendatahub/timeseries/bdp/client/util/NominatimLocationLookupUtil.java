@@ -67,9 +67,9 @@ public class NominatimLocationLookupUtil implements LocationLookup{
 		headers.add("accept", CONTENT_TYPE);
 		NominatimDto responseType = new NominatimDto();
 		UriComponents uriComponents =
-	            UriComponentsBuilder.newInstance()
-	                .scheme(NOMINATIM_SCHEME).host(NOMINATIM_HOST).path(NOMINATIM_PATH).queryParams(parameters)
-	                .build();
+				UriComponentsBuilder.newInstance()
+					.scheme(NOMINATIM_SCHEME).host(NOMINATIM_HOST).path(NOMINATIM_PATH).queryParams(parameters)
+					.build();
 		URI uri = uriComponents.toUri();
 		RequestEntity<NominatimDto> requestEntity = new RequestEntity<>(headers, HttpMethod.GET, uri);
 
@@ -106,9 +106,9 @@ public class NominatimLocationLookupUtil implements LocationLookup{
 		headers.add("Content-Type", CONTENT_TYPE);
 		headers.add("accept", CONTENT_TYPE);
 		UriComponents uriComponents =
-	            UriComponentsBuilder.newInstance()
-	                .scheme(NOMINATIM_SCHEME).host(NOMINATIM_HOST).path("/").queryParams(parameters)
-	                .build();
+				UriComponentsBuilder.newInstance()
+					.scheme(NOMINATIM_SCHEME).host(NOMINATIM_HOST).path("/").queryParams(parameters)
+					.build();
 		URI uri = uriComponents.toUri();
 		RequestEntity<List<NominatimAddressLookupResponseDto>> requestEntity = new RequestEntity<>(headers, HttpMethod.GET, uri);
 

@@ -20,10 +20,10 @@ SPDX-License-Identifier: CC0-1.0
 	</appender>
 
 	<appender name="text" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
-            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
-        </encoder>
-    </appender>
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+		</encoder>
+	</appender>
 
 	<logger level="${LOG_LEVEL:-INFO}" name="com.opendatahub.timeseries.bdp" additivity="false">
 		<appender-ref ref="${LOG_STYLE:-text}" />

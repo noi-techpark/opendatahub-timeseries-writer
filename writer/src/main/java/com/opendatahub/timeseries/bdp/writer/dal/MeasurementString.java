@@ -33,13 +33,13 @@ public class MeasurementString extends MeasurementAbstract {
 	@Transient
 	private static final long serialVersionUID = -4378235887347510723L;
 
-    /*
-     * Make sure all subclasses of M contain different value names. If these
-     * variable names would be called the same, but with different data types
-     * Hibernate would complain about not being able to create a SQL UNION.
-     * Ex. private String value; and private Double value; would not work
-     *     inside MeasurementString and Measurement respectively
-     */
+	/*
+	 * Make sure all subclasses of M contain different value names. If these
+	 * variable names would be called the same, but with different data types
+	 * Hibernate would complain about not being able to create a SQL UNION.
+	 * Ex. private String value; and private Double value; would not work
+	 *     inside MeasurementString and Measurement respectively
+	 */
 	@Column(nullable = false)
 	private String stringValue;
 

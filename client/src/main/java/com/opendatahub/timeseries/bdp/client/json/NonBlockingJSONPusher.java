@@ -42,35 +42,35 @@ import static net.logstash.logback.argument.StructuredArguments.v;
  */
 @Component
 public abstract class NonBlockingJSONPusher extends DataPusher {
-    private static final String SYNC_DATA_TYPES = "/syncDataTypes/";
-    private static final String SYNC_STATIONS = "/syncStations/";
+	private static final String SYNC_DATA_TYPES = "/syncDataTypes/";
+	private static final String SYNC_STATIONS = "/syncStations/";
 	private static final String SYNC_STATION_STATES = "syncStationStates";
-    private static final String PUSH_RECORDS = "/pushRecords/";
-    private static final String GET_DATE_OF_LAST_RECORD = "/getDateOfLastRecord/";
-    private static final String STATIONS = "/stations/";
-    private static final String PROVENANCE = "/provenance/";
+	private static final String PUSH_RECORDS = "/pushRecords/";
+	private static final String GET_DATE_OF_LAST_RECORD = "/getDateOfLastRecord/";
+	private static final String STATIONS = "/stations/";
+	private static final String PROVENANCE = "/provenance/";
 
 	private static final Logger LOG = LoggerFactory.getLogger(NonBlockingJSONPusher.class);
 
 	@Autowired
-    @Qualifier("oauthWebClient")
-    protected WebClient client;
+	@Qualifier("oauthWebClient")
+	protected WebClient client;
 
-    @Override
-    @PostConstruct
-    public void init() {
-        super.init();
-    }
+	@Override
+	@PostConstruct
+	public void init() {
+		super.init();
+	}
 
-    @Override
-    public Object pushData(String stationType, DataMapDto<? extends RecordDtoImpl> dto) {
+	@Override
+	public Object pushData(String stationType, DataMapDto<? extends RecordDtoImpl> dto) {
 		LOG.info(
 			"NonBlockingJSONPusher/pushData",
 			v("provenance", provenance)
 		);
-        this.pushProvenance();
-        dto.setProvenance(this.provenance.getUuid());
-        return client
+		this.pushProvenance();
+		dto.setProvenance(this.provenance.getUuid());
+		return client
 			.post()
 			.uri(uriBuilder -> uriBuilder
 				.path(PUSH_RECORDS + stationType)
@@ -79,11 +79,11 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			)
 			.body(Mono.just(dto), Object.class)
 			.retrieve()
-            .bodyToMono(Object.class)
+			.bodyToMono(Object.class)
 			.block();
-    }
+	}
 
-    private void pushProvenance() {
+	private void pushProvenance() {
 		// We know that the provenance exist, and which UUID it has.
 		// So we do not need to get that information again from the DB
 		// This approach assumes, that the DB will not change from any
@@ -95,7 +95,7 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			"NonBlockingJSONPusher/pushProvenance",
 			v("provenance", provenance)
 		);
-        String provenanceUuid = client
+		String provenanceUuid = client
 			.post()
 			.uri(uriBuilder -> uriBuilder
 				.path(PROVENANCE)
@@ -104,15 +104,15 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			)
 			.body(Mono.just(this.provenance), ProvenanceDto.class)
 			.retrieve()
-            .bodyToMono(String.class)
+			.bodyToMono(String.class)
 			.block();
-        this.provenance.setUuid(provenanceUuid);
-    }
+		this.provenance.setUuid(provenanceUuid);
+	}
 
-    public Object pushData(DataMapDto<? extends RecordDtoImpl> dto) {
-        dto.clean();
-        return pushData(this.stationType, dto);
-    }
+	public Object pushData(DataMapDto<? extends RecordDtoImpl> dto) {
+		dto.clean();
+		return pushData(this.stationType, dto);
+	}
 
 	/** syncStations with stationType */
 	@Override
@@ -132,20 +132,20 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 	}
 
 	/** syncStations without stationType */
-    public Object syncStations(StationList stations) {
-        return syncStationMultiChunk(this.stationType, stations, STATION_CHUNK_SIZE, true, false);
-    }
-    public Object syncStations(StationList stations, int chunkSize) {
-        return syncStationMultiChunk(this.stationType, stations, chunkSize, true, false);
-    }
+	public Object syncStations(StationList stations) {
+		return syncStationMultiChunk(this.stationType, stations, STATION_CHUNK_SIZE, true, false);
+	}
+	public Object syncStations(StationList stations, int chunkSize) {
+		return syncStationMultiChunk(this.stationType, stations, chunkSize, true, false);
+	}
 	public Object syncStations(StationList stations, boolean syncState, boolean onlyActivation) {
 		return syncStationMultiChunk(this.stationType, stations, STATION_CHUNK_SIZE, syncState, onlyActivation);
-    }
+	}
 	public Object syncStations(StationList stations, int chunkSize, boolean syncState, boolean onlyActivation) {
 		return syncStationMultiChunk(this.stationType, stations, chunkSize, syncState, onlyActivation);
 	}
 
-    private Object syncStationSingleChunk(String stationType, StationList stations, boolean syncState, boolean onlyActivation) {
+	private Object syncStationSingleChunk(String stationType, StationList stations, boolean syncState, boolean onlyActivation) {
 		LOG.info(
 			"NonBlockingJSONPusher/syncStations",
 			v("parameters",
@@ -164,7 +164,7 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 
 		this.pushProvenance();
 
-        return client
+		return client
 			.post()
 			.uri(uriBuilder -> uriBuilder
 				.path(SYNC_STATIONS + stationType)
@@ -178,9 +178,9 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			)
 			.body(Mono.just(stations), Object.class)
 			.retrieve()
-            .bodyToMono(Object.class)
+			.bodyToMono(Object.class)
 			.block();
-    }
+	}
 
 	private List<Object> syncStationMultiChunk(String stationType, StationList stations, int chunkSize, boolean syncState, boolean onlyActivation) {
 		LOG.info(
@@ -274,7 +274,7 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 
 		this.pushProvenance();
 
-        return client
+		return client
 			.post()
 			.uri(uriBuilder -> uriBuilder
 				.pathSegment(SYNC_STATION_STATES, stationType, origin)
@@ -287,13 +287,13 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			)
 			.body(Mono.just(stationCodes), Object.class)
 			.retrieve()
-            .bodyToMono(Object.class)
+			.bodyToMono(Object.class)
 			.block();
 	}
 
 
-    @Override
-    public Object syncDataTypes(String stationType, List<DataTypeDto> data) {
+	@Override
+	public Object syncDataTypes(String stationType, List<DataTypeDto> data) {
 		LOG.info(
 			"NonBlockingJSONPusher/syncDataTypes",
 			v("parameters", Utils.mapOf(
@@ -313,7 +313,7 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 
 		this.pushProvenance();
 
-        return client
+		return client
 			.post()
 			.uri(uriBuilder -> uriBuilder
 				.path(SYNC_DATA_TYPES)
@@ -322,16 +322,16 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			)
 			.body(Mono.just(data), Object.class)
 			.retrieve()
-            .bodyToMono(Object.class)
+			.bodyToMono(Object.class)
 			.block();
-    }
+	}
 
-    public Object syncDataTypes(List<DataTypeDto> data) {
-        return syncDataTypes(this.stationType, data);
-    }
+	public Object syncDataTypes(List<DataTypeDto> data) {
+		return syncDataTypes(this.stationType, data);
+	}
 
-    @Override
-    public Object getDateOfLastRecord(String stationCode, String dataType, Integer period) {
+	@Override
+	public Object getDateOfLastRecord(String stationCode, String dataType, Integer period) {
 		LOG.info(
 			"NonBlockingJSONPusher/getDateOfLastRecord",
 			v("parameters", Utils.mapOf(
@@ -358,15 +358,15 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			.retrieve()
 			.bodyToMono(Date.class)
 			.block();
-    }
+	}
 
 	@Override
 	public void connectToDataCenterCollector() {
-        // TODO authentification to writer
-    }
+		// TODO authentification to writer
+	}
 
-    @Override
-    public List<StationDto> fetchStations(String stationType, String origin) {
+	@Override
+	public List<StationDto> fetchStations(String stationType, String origin) {
 		LOG.info(
 			"NonBlockingJSONPusher/fetchStations",
 			v(
@@ -377,7 +377,7 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 			),
 			v("provenance", provenance)
 		);
-        StationDto[] object = client
+		StationDto[] object = client
 			.get()
 			.uri(uriBuilder->uriBuilder
 				.path(stationType == null ? STATIONS + this.stationType : STATIONS + stationType)
@@ -385,10 +385,10 @@ public abstract class NonBlockingJSONPusher extends DataPusher {
 				.build()
 			)
 			.retrieve()
-            .bodyToMono(StationDto[].class)
+			.bodyToMono(StationDto[].class)
 			.block();
-        return Arrays.asList(object);
-    }
+		return Arrays.asList(object);
+	}
 
 	private MultiValueMap<String, String> createParams(Object... params) {
 		MultiValueMap<String, String> result = new LinkedMultiValueMap<>();

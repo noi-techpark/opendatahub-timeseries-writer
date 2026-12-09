@@ -39,67 +39,67 @@ public class OAuth2ClientCredentialsFlowConfig {
 		this.env=env;
 	}
 
-    @Bean("oauthWebClient")
-    WebClient webClient(OAuth2AuthorizedClientManager authorizedClientManager) {
-        ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2Client =
-                new ServletOAuth2AuthorizedClientExchangeFilterFunction(authorizedClientManager);
-        oauth2Client.setDefaultClientRegistrationId("odh");
-        oauth2Client.setDefaultOAuth2AuthorizedClient(true);
-        return WebClient.builder()
-                .apply(oauth2Client.oauth2Configuration())
-                .baseUrl(env.getProperty("BASE_URI"))
-                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                .build();
-    }
+	@Bean("oauthWebClient")
+	WebClient webClient(OAuth2AuthorizedClientManager authorizedClientManager) {
+		ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2Client =
+				new ServletOAuth2AuthorizedClientExchangeFilterFunction(authorizedClientManager);
+		oauth2Client.setDefaultClientRegistrationId("odh");
+		oauth2Client.setDefaultOAuth2AuthorizedClient(true);
+		return WebClient.builder()
+				.apply(oauth2Client.oauth2Configuration())
+				.baseUrl(env.getProperty("BASE_URI"))
+				.defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+				.build();
+	}
 
-    @Bean
-    OAuth2AuthorizedClientManager authorizedClientManager(ClientRegistrationRepository clientRegistrationRepository,
-                                                             OAuth2AuthorizedClientService clientService) {
-        OAuth2AuthorizedClientProvider authorizedClientProvider =
-                OAuth2AuthorizedClientProviderBuilder.builder()
-                        .authorizationCode()
-                        .refreshToken()
-                        .clientCredentials()
-                        .build();
-        AuthorizedClientServiceOAuth2AuthorizedClientManager authorizedClientManager = new AuthorizedClientServiceOAuth2AuthorizedClientManager(
-                clientRegistrationRepository, clientService);
-        authorizedClientManager.setAuthorizedClientProvider(authorizedClientProvider);
-        return authorizedClientManager;
-    }
+	@Bean
+	OAuth2AuthorizedClientManager authorizedClientManager(ClientRegistrationRepository clientRegistrationRepository,
+															 OAuth2AuthorizedClientService clientService) {
+		OAuth2AuthorizedClientProvider authorizedClientProvider =
+				OAuth2AuthorizedClientProviderBuilder.builder()
+						.authorizationCode()
+						.refreshToken()
+						.clientCredentials()
+						.build();
+		AuthorizedClientServiceOAuth2AuthorizedClientManager authorizedClientManager = new AuthorizedClientServiceOAuth2AuthorizedClientManager(
+				clientRegistrationRepository, clientService);
+		authorizedClientManager.setAuthorizedClientProvider(authorizedClientProvider);
+		return authorizedClientManager;
+	}
 
-    @Bean
-    public ClientRegistrationRepository clientRegistrationRepository() {
-        List<ClientRegistration> clients = new ArrayList<ClientRegistration>();
-        ClientRegistration.Builder builder = ClientRegistration.withRegistrationId("odh");
-        builder
-        .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_POST)
-        .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
-        .scope(env.getProperty("scope"))
-        .authorizationUri(env.getProperty("authorizationUri"))
-        .tokenUri(env.getProperty("tokenUri"))
-        .clientName(env.getProperty("clientName"))
-        .clientId(env.getProperty("clientId"))
-        .clientSecret(env.getProperty("clientSecret"));
-        clients.add(builder.build());
-        String ninjaClient = env.getProperty("NINJA_CLIENT");
-        String ninjaSecret= env.getProperty("NINJA_SECRET");
-        if (ninjaClient != null && !ninjaClient.isEmpty() && ninjaSecret != null && !ninjaSecret.isEmpty()) {
-            ClientRegistration.Builder ninjaBuilder = ClientRegistration.withRegistrationId("ninja");
-            ninjaBuilder.clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_POST)
-            .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
-            .scope(env.getProperty("scope"))
-            .authorizationUri(env.getProperty("authorizationUri"))
-            .tokenUri(env.getProperty("tokenUri"))
-            .clientName(ninjaClient)
-            .clientId(ninjaClient)
-            .clientSecret(ninjaSecret);
-            clients.add(ninjaBuilder.build());
-        }
-        return new InMemoryClientRegistrationRepository(clients);
-    }
+	@Bean
+	public ClientRegistrationRepository clientRegistrationRepository() {
+		List<ClientRegistration> clients = new ArrayList<ClientRegistration>();
+		ClientRegistration.Builder builder = ClientRegistration.withRegistrationId("odh");
+		builder
+		.clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_POST)
+		.authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
+		.scope(env.getProperty("scope"))
+		.authorizationUri(env.getProperty("authorizationUri"))
+		.tokenUri(env.getProperty("tokenUri"))
+		.clientName(env.getProperty("clientName"))
+		.clientId(env.getProperty("clientId"))
+		.clientSecret(env.getProperty("clientSecret"));
+		clients.add(builder.build());
+		String ninjaClient = env.getProperty("NINJA_CLIENT");
+		String ninjaSecret= env.getProperty("NINJA_SECRET");
+		if (ninjaClient != null && !ninjaClient.isEmpty() && ninjaSecret != null && !ninjaSecret.isEmpty()) {
+			ClientRegistration.Builder ninjaBuilder = ClientRegistration.withRegistrationId("ninja");
+			ninjaBuilder.clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_POST)
+			.authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
+			.scope(env.getProperty("scope"))
+			.authorizationUri(env.getProperty("authorizationUri"))
+			.tokenUri(env.getProperty("tokenUri"))
+			.clientName(ninjaClient)
+			.clientId(ninjaClient)
+			.clientSecret(ninjaSecret);
+			clients.add(ninjaBuilder.build());
+		}
+		return new InMemoryClientRegistrationRepository(clients);
+	}
 
-    @Bean
-    public OAuth2AuthorizedClientService authorizedClientService(@Autowired ClientRegistrationRepository repository) {
-        return new InMemoryOAuth2AuthorizedClientService(repository);
-    }
+	@Bean
+	public OAuth2AuthorizedClientService authorizedClientService(@Autowired ClientRegistrationRepository repository) {
+		return new InMemoryOAuth2AuthorizedClientService(repository);
+	}
 }

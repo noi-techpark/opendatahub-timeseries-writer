@@ -66,19 +66,19 @@ public class ExceptionControllerAdvice extends ResponseEntityExceptionHandler {
 				ObjectMapper mapper = new ObjectMapper();
 
 				// TODO Generate visitor to filter out only properties in all sub-levels
-		        SchemaFactoryWrapper visitor = new SchemaFactoryWrapper();
-		        try {
-			        mapper.acceptJsonFormatVisitor(jpaex.getDtoClass(), visitor);
-			        JsonSchema schema = visitor.finalSchema();
-			        String s = mapper.writer().writeValueAsString(schema);
-			        JsonNode node = mapper.readTree(s).get("properties");
+				SchemaFactoryWrapper visitor = new SchemaFactoryWrapper();
+				try {
+					mapper.acceptJsonFormatVisitor(jpaex.getDtoClass(), visitor);
+					JsonSchema schema = visitor.finalSchema();
+					String s = mapper.writer().writeValueAsString(schema);
+					JsonNode node = mapper.readTree(s).get("properties");
 
-			        @SuppressWarnings("unchecked")
+					@SuppressWarnings("unchecked")
 					Map<String, Object> map = mapper.convertValue(node, Map.class);
-			        exceptionDto.setJsonSchema(map);
-		        } catch (Exception e) {
-		        	exceptionDto.setDescription(exceptionDto.getDescription() + " --- We had an error during schema information creation: " + e.getMessage());
-		        }
+					exceptionDto.setJsonSchema(map);
+				} catch (Exception e) {
+					exceptionDto.setDescription(exceptionDto.getDescription() + " --- We had an error during schema information creation: " + e.getMessage());
+				}
 			}
 		} else {
 			exceptionDto = new ExceptionDto();

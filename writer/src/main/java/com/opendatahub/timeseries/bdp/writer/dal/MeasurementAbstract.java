@@ -40,7 +40,7 @@ public abstract class MeasurementAbstract implements Serializable {
 	// Measurements are 1:1 to timeseries, so we're using that as primary key
 	@Id
 	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-    @JoinColumn(name = "timeseries_id")
+	@JoinColumn(name = "timeseries_id")
 	private TimeSeries timeseries;
 
 	@Column(nullable = false)

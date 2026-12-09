@@ -284,9 +284,9 @@ public class DataManager {
 	}
 
 	@PostConstruct
-    public void postConstruct() {
-        Objects.requireNonNull(entityManagerFactory);
-    }
+	public void postConstruct() {
+		Objects.requireNonNull(entityManagerFactory);
+	}
 
 	private boolean isEmpty(String what) {
 		return what == null || what.isEmpty();
