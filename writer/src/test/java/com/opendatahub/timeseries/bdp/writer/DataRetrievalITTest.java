@@ -13,8 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import org.apache.commons.collections.map.SingletonMap;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
@@ -172,8 +172,8 @@ public class DataRetrievalITTest extends WriterSetupTest {
 		values.add(new SimpleRecordDto(measurement.getTimestamp().getTime() + 1000, "abc", 1800));
 
 		// JSON measurements newer as the latest entry
-		values.add(new SimpleRecordDto(measurement.getTimestamp().getTime() + 1000, new SingletonMap("a", 1), 1800));
-		values.add(new SimpleRecordDto(measurement.getTimestamp().getTime() + 1000, new SingletonMap("a", 1), 1800));
+		values.add(new SimpleRecordDto(measurement.getTimestamp().getTime() + 1000, Map.of("a", 1), 1800));
+		values.add(new SimpleRecordDto(measurement.getTimestamp().getTime() + 1000, Map.of("a", 1), 1800));
 
 		ResponseEntity<Object> result = dataManager.pushRecords(
 				STATION_TYPE,

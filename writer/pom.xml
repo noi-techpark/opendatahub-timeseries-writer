@@ -27,16 +27,6 @@ SPDX-License-Identifier: CC0-1.0
 		<hibernate.version>6.6.59.Final</hibernate.version>
 	</properties>
 
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.apache.commons</groupId>
-				<artifactId>commons-lang3</artifactId>
-				<version>3.22.0</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
-
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -159,22 +149,6 @@ SPDX-License-Identifier: CC0-1.0
 			<version>${geotools.version}</version>
 		</dependency>
 
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-collections4</artifactId>
-			<version>4.6.0</version>
-		</dependency>
-		<dependency>
-			<groupId>commons-beanutils</groupId>
-			<artifactId>commons-beanutils</artifactId>
-			<version>1.11.0</version>
-		</dependency>
-		<!-- StringSubstitutor: Replace env vars in .properties files -->
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-text</artifactId>
-			<version>1.15.0</version>
-		</dependency>
 		<!-- Container support for testing -->
 		<dependency>
 			<groupId>org.testcontainers</groupId>
